@@ -13,6 +13,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 const estimate_G = async (req, res) => {
     try {
       const {city,area} = req.body;
+      console.log(city)
      
   
       // Fetch the cost index for the specified city
@@ -22,10 +23,10 @@ const estimate_G = async (req, res) => {
         return res.status(404).json({ error: 'City not found' });
       }
 
-      res.json({cityData})
+    //   res.json({cityData})
   
-    //   const costindex = cityData.costindex; // Correctly fetching the cost index from cityData
-    //   const inflate = 1 + ((costindex - 107) / 107);
+      const costindex = cityData.costindex; // Correctly fetching the cost index from cityData
+      const inflate = 1 + ((costindex - 107) / 107);
   
       // ######### Material ############
       const Cement = (0.153 * area + 0.57) * rates.Cement * inflate;

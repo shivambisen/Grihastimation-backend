@@ -34,7 +34,7 @@ const estimate_G_3 = async (req, res) => {
   
        // ######### Material ############
     const Cement = (0.182 * area - 0.35) * rates.Cement * inflate;
-    const Sand = (0.361 * area - 0.38) * rates.Sand * inflate;
+    const Sand = 2.5*(0.361 * area - 0.38) * rates.Sand * inflate;
     const Brick = (2.46 * area ) * 100 * rates.Brick * inflate;
     const Aggregate_20mm = (0.295 * area - 0.75) * rates.Aggregate_20mm * inflate;
     const Aggregate_40mm = ((0.0001 * area * area) + 0.0027 * area + 0.45) * rates.Aggregate_40mm * inflate;
@@ -44,12 +44,12 @@ const estimate_G_3 = async (req, res) => {
     const Timber = (0.02 * area + 0.11) * rates.Timber * inflate;
     const Surkhi = (0.01 * area) * rates.Surkhi * inflate;
     const Primer = (0.061 * area + 0.56) * rates.Primer * inflate;
-    const Paint = 1.7(0.085 * area + 1.93) * rates.Paint * inflate;
+    const Paint = 2.2*(0.085 * area + 1.93) * rates.Paint * inflate;
   
        // ######### Labour ############
     const Mason = (1.67 * area - 2) * rates.Mason * inflate;
     const Mazdoor = (5.49 * area - 9.2) * rates.Mazdoor * inflate;
-    const Painter = (2.12*0.09 * area) * rates.Painter * inflate;
+    const Painter = (2.8*0.09 * area) * rates.Painter * inflate;
     const Carpenter = (1.61 * area) * rates.Carpenter * inflate;
     const Blacksmith = ( 0.437 * area) * rates.Blacksmith * inflate;
 

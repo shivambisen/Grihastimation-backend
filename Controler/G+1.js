@@ -44,12 +44,12 @@ const estimate_G_1 = async (req, res) => {
       const Timber = (0.019 * area + 0.23) * rates.Timber * inflate;
       const Surkhi = (0.026 * area - 0.18) * rates.Surkhi * inflate;
       const Primer = (0.068 * area) * rates.Primer * inflate;
-      const Paint = (0.108 * area + 0.27) * rates.Paint * inflate;
+      const Paint = 1.7*(0.108 * area + 0.27) * rates.Paint * inflate;
   
       // ######### Labour ############
       const Mason = (1.355 * area + 26)*1.18 * rates.Mason * inflate;
       const Mazdoor = (4.91 * area + 33)*1.25 * rates.Mazdoor * inflate;
-      const Painter = (0.089 * area) * rates.Painter * inflate;
+      const Painter = (2.12*0.089 * area) * rates.Painter * inflate;
       const Carpenter = (1.194 * area - 9) * rates.Carpenter * inflate;
       const Blacksmith = (0.274 * area - 4) * rates.Blacksmith * inflate;
 

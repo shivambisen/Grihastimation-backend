@@ -34,11 +34,11 @@ const estimate_G_3 = async (req, res) => {
   
        // ######### Material ############
     const Cement = (0.182 * area - 0.35) * rates.Cement * inflate;
-    const Sand = 2.5*(0.361 * area - 0.38) * rates.Sand * inflate;
+    let Sand = 2.5*(0.361 * area - 0.38) * rates.Sand * inflate;
     const Brick = (2.46 * area ) * 100 * rates.Brick * inflate;
     const Aggregate_20mm = (0.295 * area - 0.75) * rates.Aggregate_20mm * inflate;
     const Aggregate_40mm = ((0.0001 * area * area) + 0.0027 * area + 0.45) * rates.Aggregate_40mm * inflate;
-    const Steel = (39.4 * area ) * rates.Steel * inflate;
+    let Steel = (39.4 * area ) * rates.Steel * inflate;
     const Brick_aggregate = (0.021 * area + 0.01) * rates.Brick_aggregate * inflate;
     const Lime = (0.063 * area - 0.08) * rates.Lime * inflate;
     const Timber = (0.02 * area + 0.11) * rates.Timber * inflate;
@@ -51,7 +51,7 @@ const estimate_G_3 = async (req, res) => {
     const Mazdoor = (5.49 * area - 9.2) * rates.Mazdoor * inflate;
     const Painter = (2.8*0.09 * area) * rates.Painter * inflate;
     const Carpenter = (1.61 * area) * rates.Carpenter * inflate;
-    const Blacksmith = ( 0.437 * area) * rates.Blacksmith * inflate;
+    let Blacksmith = ( 0.437 * area) * rates.Blacksmith * inflate;
 
      // ############## SubStructure ###############
      const Sub_Cement = (0.0204 * area - 0.014) * rates.Cement * inflate;
@@ -65,6 +65,14 @@ const estimate_G_3 = async (req, res) => {
     const Sub_Carpenter = (0.05 * area) * rates.Carpenter * inflate;
     const Sub_Blacksmith = ( 0.05 * area ) * rates.Blacksmith * inflate;
 
+    
+    if(area<35){
+       Sand = 2.5*(0.361 * 35 - 0.38) * rates.Sand * inflate;
+       Steel = (39.4 * 35 ) * rates.Steel * inflate;
+       Blacksmith = ( 0.437 * 35) * rates.Blacksmith * inflate;
+
+
+    }
 
     const sum_M = Cement + Sand + Brick + Aggregate_20mm + Aggregate_40mm + Steel + Brick_aggregate + Lime + Timber + Surkhi + Primer + Paint + Sub_Cement + Sub_Sand + Sub_Steel + Sub_Aggregate_20mm ;
     const sum_L = Mason + Mazdoor + Painter + Carpenter + Blacksmith + Sub_Mason + Sub_Mazdoor + Sub_Carpenter + Sub_Blacksmith;
@@ -83,9 +91,9 @@ const estimate_G_3 = async (req, res) => {
 
     const sum_MLU = sum_ML + sum_U
 
-    const Tools_Equp = sum_MLU * 0.015; 
+    let Tools_Equp = sum_MLU * 0.015; 
     if(sum_MLU < 1000000){
-      const Tools_Equp = 0;
+       Tools_Equp = 0;
     }
     
 

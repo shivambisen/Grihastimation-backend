@@ -34,11 +34,11 @@ const estimate_G_1 = async (req, res) => {
   
       // ######### Material ############
       const Cement = (0.145*area + 0.54) * rates.Cement * inflate;
-      const Sand = 2.1*(0.376 * area - 5.6) * rates.Sand * inflate;
+      let Sand = 2.1*(0.376 * area - 5.6) * rates.Sand * inflate;
       const Brick = (2.15 * area + 63)*100*rates.Brick * inflate;
       const Aggregate_20mm = (0.178 * area - 0.21) * rates.Aggregate_20mm * inflate;
       const Aggregate_40mm = (0.075 * area + 0.78) * rates.Aggregate_40mm * inflate;
-      const Steel = (21.97 * area - 305) * rates.Steel * inflate;
+      let Steel = (21.97 * area - 305) * rates.Steel * inflate;
       const Brick_aggregate = (0.056 * area - 0.42) * rates.Brick_aggregate * inflate;
       const Lime = (0.073 * area - 0.17) * rates.Lime * inflate;
       const Timber = (0.019 * area + 0.23) * rates.Timber * inflate;
@@ -51,9 +51,14 @@ const estimate_G_1 = async (req, res) => {
       const Mazdoor = (4.91 * area + 33)*1.25 * rates.Mazdoor * inflate;
       const Painter = (2.3*0.089 * area) * rates.Painter * inflate;
       const Carpenter = (1.194 * area - 9) * rates.Carpenter * inflate;
-      const Blacksmith = (0.274 * area - 4) * rates.Blacksmith * inflate;
+      let Blacksmith = (0.274 * area - 4) * rates.Blacksmith * inflate;
 
-
+      if(area <25){
+        // ## area is considered to be 25 as minimum
+        Sand = 2.1*(0.376 * 25 - 5.6) * rates.Sand * inflate;
+        Steel = (21.97 * 25 - 305) * rates.Steel * inflate;
+        Blacksmith = (0.274 * 25 - 4) * rates.Blacksmith * inflate;
+      }
   
       const sum_M = Cement + Sand + Brick + Aggregate_20mm + Aggregate_40mm + Steel + Brick_aggregate +Lime+Timber+Surkhi + Primer + Paint
       const sum_L = Mason + Mazdoor + Painter + Carpenter + Blacksmith;
@@ -72,10 +77,10 @@ const estimate_G_1 = async (req, res) => {
 
       
 
-      const Tools_Equp = sum_MLU * 0.015; //if mlu>1000000(pending)
+      let Tools_Equp = sum_MLU * 0.015; //if mlu>1000000(pending)
 
       if(sum_MLU < 1000000){
-        const Tools_Equp = 0;
+         Tools_Equp = 0;
       }
 
       const Work_Charge =  sum_MLU * 0.025 //cont_profit

@@ -18,7 +18,7 @@ const estimate_G = async (req, res) => {
     if (unit !== 'sqm') {
       area *= 0.092903; // Convert to square meters if needed
     }
-    
+     
 
   
       // Fetch the cost index for the specified city
@@ -35,11 +35,11 @@ const estimate_G = async (req, res) => {
   
       // ######### Material ############
       const Cement = (0.153*area + 0.57) * rates.Cement * inflate;
-      const Sand = 2*(0.47 * area - 7) * rates.Sand * inflate;
+      let Sand = 2*(0.47 * area - 7) * rates.Sand * inflate;
       const Brick = (2.26 * area + 66.8)*100*rates.Brick * inflate;
       const Aggregate_20mm = (0.176 * area - 0.21) * rates.Aggregate_20mm * inflate;
       const Aggregate_40mm = (0.145 * area + 1.5) * rates.Aggregate_40mm * inflate;
-      const Steel = (21.3 * area - 314) * rates.Steel * inflate;
+      let Steel = (21.3 * area - 314) * rates.Steel * inflate;
       const Brick_aggregate = (0.113 * area - 0.83) * rates.Brick_aggregate * inflate;
       const Lime = (0.145 * area - 0.35) * rates.Lime * inflate;
       const Timber = (0.019 * area + 0.23) * rates.Timber * inflate;
@@ -52,8 +52,14 @@ const estimate_G = async (req, res) => {
       const Mazdoor = (4.769 * area + 32)*1.25 * rates.Mazdoor * inflate;
       const Painter = (2.2*0.089 * area) * rates.Painter * inflate;
       const Carpenter = (1.184 * area - 9) * rates.Carpenter * inflate;
-      const Blacksmith = (0.269 * area - 4) * rates.Blacksmith * inflate;
-  
+      let Blacksmith = (0.269 * area - 4) * rates.Blacksmith * inflate;
+      
+      if(area < 25){
+        // ## area is considered to be 25 as minimum
+         Sand = 2*(0.47 * 25 - 7) * rates.Sand * inflate;
+         Steel = (21.3 * 25 - 314) * rates.Steel * inflate;
+         Blacksmith = (0.269 * 25 - 4) * rates.Blacksmith * inflate
+      }
       
       const sum_M = Cement + Sand + Brick + Aggregate_20mm + Aggregate_40mm + Steel + Brick_aggregate +Lime+Timber+Surkhi + Primer + Paint
       const sum_L = Mason + Mazdoor + Painter + Carpenter + Blacksmith;
@@ -72,9 +78,9 @@ const estimate_G = async (req, res) => {
 
       
       
-      const Tools_Equp = sum_MLU * 0.015; 
+      let Tools_Equp = sum_MLU * 0.015; 
     if(sum_MLU < 1000000){
-      const Tools_Equp = 0;
+       Tools_Equp = 0;
     }
     
 

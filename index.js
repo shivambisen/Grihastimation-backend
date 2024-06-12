@@ -8,15 +8,15 @@ require('dotenv').config();
 
 const app = express();
 const port = 3001;
-const option ={
-  origin: 'https://www.grihastimation.com/',
-  optionsSuccessStatus: 200
 
-}
+const corsOptions = {
+  origin: 'https://www.grihastimation.com', // Remove trailing slash
+  optionsSuccessStatus: 200
+};
 // Middleware
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(cors());
+app.use(cors(corsOptions));
 
 // Route
 app.post('/getprice', ConditionalCaller);

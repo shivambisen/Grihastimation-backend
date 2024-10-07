@@ -10,7 +10,7 @@ const app = express();
 const port = 3001;
 
 const corsOptions = {
-  origin: 'https://www.grihastimation.com', // Remove trailing slash
+  origin: 'https://www.grihastimation.com/', // Remove trailing slash
   optionsSuccessStatus: 200
 };
 // Middleware

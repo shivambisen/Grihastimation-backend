@@ -4,6 +4,17 @@ const { estimate_G_2 } = require('./G+2');
 const { estimate_G_3 } = require('./G+3');
 
 const ConditionalCaller = (req, res) => {
+  let count = 0;
+
+  const keepBackendAlive = async() => {
+    setInterval(() => {
+      count++;
+      console.log(`Keeping backend alive: count = ${count}`);
+      
+    }, 120000); 
+  };
+
+  keepBackendAlive();
   const storey = req.body.storey;
 
   if (storey === 'Single Storey') {

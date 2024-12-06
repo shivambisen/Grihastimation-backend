@@ -30,7 +30,7 @@ const estimate_G_3 = async (req, res) => {
     //   res.json({cityData})
   
       const costindex = cityData.costindex; // Correctly fetching the cost index from cityData
-      const inflate = 1.5 + ((costindex - 107) / 107);
+      const inflate = 1.6 + ((costindex - 107) / 107);
   
        // ######### Material ############
     const Cement = (0.182 * area - 0.35) * rates.Cement * inflate;
